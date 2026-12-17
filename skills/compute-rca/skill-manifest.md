@@ -15,12 +15,12 @@
 
 - **Skill version**: `0.1.0`
 - **License**: Apache 2.0 (`LICENSE`, in this directory)
-- **Last tested**: pending. No recorded model run of this version yet.
-- **Models used**: none yet. The trigger run in `evals/eval_results.md` is specified but has not been executed.
-- **Results**: first version. `evals/test_cases.json` holds 34 cases (trigger accuracy, negative controls, edge cases, coexistence); none has been scored. Results will be recorded in `evals/eval_results.md` and here.
+- **Last tested**: 2026-12-17: trigger accuracy in Claude Code 2.1.337 with `claude-sonnet-5-5`, 67 of 68 over two runs of 34 cases with the hub's other four skills and a general investigation skill installed, after one description revision (the first description scored 63 of 68). No false positives in either run. `kafka`'s 35 cases, run once with this skill installed, never loaded it (`evals/eval_results.md`).
+- **Models used**: `claude-sonnet-5-5`, run through `claude -p` in Claude Code 2.1.337.
+- **Results**: first version. Trigger accuracy 67 of 68 on 2026-12-17; the one miss (`trigger-15`, an alert-query request) loaded `nl2-nrql` in one of two runs. Behaviour (tool calls and answers) is not scored. Details, the revision and known gaps in `evals/eval_results.md`.
 - **Origin**: adapted from a New Relic internal investigation skill for the same domain, rewritten to use only the public New Relic MCP server's read-only tools and to carry no environment-specific names.
 - **NRQL checked**: not executed. The query shapes in `references/queries.md` use placeholders and the infrastructure agent's documented event types; their attribute names have not been run against live telemetry for this version, which is why the skill tells the model to confirm every name with `keyset()` or `list_metric_names` first.
-- **Not yet scored**: trigger accuracy, coexistence with the other skills in this repository, and any run against live telemetry (tool calls and answers).
+- **Not yet scored**: any run against live telemetry (tool calls and answers), and models other than `claude-sonnet-5-5`.
 
 Model behaviour drifts between versions, so any results recorded here are valid for the models and date given only. Re-run `evals/` when the upstream model version changes, or when a New Relic agent, integration or MCP tool release could change the event types, metric names and attributes this skill queries.
 
